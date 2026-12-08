@@ -583,6 +583,7 @@ export function Projects() {
                   <div className="flex gap-3">
                     <a
                       href={selectedProject.liveLink}
+                      data-track={`project_live:${selectedProject.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-[#0ea5e9] text-[#020c06] text-xs font-bold px-4 py-2.5 rounded-xl transition-colors duration-300 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
@@ -592,6 +593,7 @@ export function Projects() {
                     </a>
                     <a
                       href={selectedProject.githubLink}
+                      data-track={`project_code:${selectedProject.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/5 text-white text-xs font-semibold px-4 py-2.5 rounded-xl border border-white/20 hover:border-white/40 transition-colors duration-300"

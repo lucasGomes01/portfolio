@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { setIdentityLabel, setTag as safeSetClarityTag, trackEvent, upgradeSession } from "../lib/analytics";
+import { applyInternalTraffic, setIdentityLabel, setTag as safeSetClarityTag, trackEvent, upgradeSession } from "../lib/analytics";
 
 function setWithExpiry(key: string, value: string, ttlDays: number | null) {
   const now = new Date();
@@ -108,6 +108,9 @@ export function useCVRole() {
         setIdentityLabel(savedToken);
       }
     }
+
+    // Must run after the token label so "INTERNO" wins on the owner's device.
+    applyInternalTraffic(token);
   }, [role]);
 
   const baseUrl = import.meta.env.BASE_URL || "/";

@@ -247,3 +247,97 @@ export function initScrollTracking(sectionIds: string[]) {
     observer?.disconnect();
   };
 }
+
+// ── Outbound links ─────────────────────────────────────────
+
+function linkKind(href: string): string | null {
+  if (href.startsWith("mailto:")) return "email";
+  if (href.startsWith("tel:")) return "phone";
+  let url: URL;
+  try {
+    url = new URL(href, window.location.href);
+  } catch {
+    return null;
+  }
+  if (url.origin === window.location.origin) return null;
+  const host = url.hostname.replace(/^www\./, "");
+  if (host.endsWith("github.com")) return "github";
+  if (host.endsWith("linkedin.com")) return "linkedin";
+  if (host === "wa.me" || host.endsWith("whatsapp.com")) return "whatsapp";
+  return host;
+}
+
+/**
+ * Tracks clicks on external links (GitHub, LinkedIn, e-mail, project sites…)
+ * with a single delegated listener, as `outbound:<kind>:<section>`.
+ * A link can override the name with `data-track="..."`.
+ */
+export function initOutboundTracking() {
+  if (!enabled) return () => {};
+  const onClick = (e: MouseEvent) => {
+    const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!link) return;
+    const custom = link.dataset.track;
+    const kind = custom || linkKind(link.getAttribute("href") || "");
+    if (!kind) return;
+    const section = link.closest("section[id], footer, header");
+    const where = section?.id || section?.tagName.toLowerCase() || "page";
+    trackOutbound(kind, where);
+  };
+  // Capture phase so it runs even if a handler stops propagation.
+  document.addEventListener("click", onClick, true);
+  return () => document.removeEventListener("click", onClick, true);
+}
+
+export function trackOutbound(kind: string, where: string) {
+  trackEvent(`outbound:${kind}:${where}`);
+  setTag("outbound_click", "yes");
+}
+
+// ── Internal traffic ───────────────────────────────────────
+
+const INTERNAL_KEY = "internal_device";
+const INTERNAL_TOKENS = ["TesteLucas"];
+
+/**
+ * Marks this device as internal (the site owner) for good once it is opened
+ * with an internal token or `?internal=1`; `?internal=0` undoes it.
+ * Sessions get the tag `internal_traffic = yes|no`, so they can be excluded
+ * in Clarity filters.
+ */
+export function applyInternalTraffic(token: string | null) {
+  if (!enabled) return;
+  try {
+    const param = new URLSearchParams(window.location.search).get("internal");
+    if (param === "0") localStorage.removeItem(INTERNAL_KEY);
+    else if (param === "1" || (token && INTERNAL_TOKENS.includes(token))) {
+      localStorage.setItem(INTERNAL_KEY, "true");
+    }
+    const internal = localStorage.getItem(INTERNAL_KEY) === "true";
+    setTag("internal_traffic", internal ? "yes" : "no");
+    if (internal) setIdentityLabel("INTERNO");
+  } catch {
+    /* ignore */
+  }
+}
+
+// ── Language ───────────────────────────────────────────────
+
+let initialLanguage = "";
+
+/**
+ * Tags the language the visitor landed on and, when they switch,
+ * the new language plus a `language_switch:<from>-><to>` event.
+ */
+export function trackLanguage(lang: string) {
+  if (!enabled) return;
+  if (!initialLanguage) {
+    initialLanguage = lang;
+    setTag("site_language_initial", lang);
+    setTag("site_language", lang);
+    return;
+  }
+  setTag("site_language", lang);
+  setTag("language_switched", "yes");
+  trackEvent(`language_switch:${initialLanguage}->${lang}`);
+}

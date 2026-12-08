@@ -2,7 +2,7 @@ import { Mail, MapPin, Send, MessageSquare, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import { trackEvent, upgradeSession } from "../../lib/analytics";
+import { trackEvent, trackOutbound, upgradeSession } from "../../lib/analytics";
 import { Turnstile } from "@marsidev/react-turnstile";
 
 export function Contact() {
@@ -176,7 +176,7 @@ export function Contact() {
                   <p className="text-blue-100/45 text-[10px] font-bold uppercase tracking-widest mb-0.5">{label}</p>
                   {isEmail ? (
                     <button 
-                      onClick={() => window.location.href = `mailto:${user}@${domain}`}
+                      onClick={() => { trackOutbound("email", "contact"); window.location.href = `mailto:${user}@${domain}`; }}
                       className="text-white text-sm font-semibold hover:text-accent transition-colors bg-transparent border-none cursor-pointer p-0 text-left font-sans"
                     >
                       {user}<span>@</span>{domain}

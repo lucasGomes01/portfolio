@@ -8,7 +8,8 @@ import { Skills } from "./sections/skills/Skills";
 import { Contact } from "./sections/Contact/Contact";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
-import { initScrollTracking } from "./lib/analytics";
+import i18n from "./i18n";
+import { initOutboundTracking, initScrollTracking, trackLanguage } from "./lib/analytics";
 
 import 'aos/dist/aos.css';
 
@@ -21,6 +22,8 @@ function App() {
   }, []);
 
   useEffect(() => initScrollTracking(["home", "about", "projects", "skills", "contact"]), []);
+  useEffect(() => initOutboundTracking(), []);
+  useEffect(() => trackLanguage(i18n.language), []);
 
   return (
     <div style={{ background: "var(--color-dark-bg)", minHeight: "100vh" }}>
