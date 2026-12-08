@@ -61,15 +61,15 @@ export function Home() {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
       {/* ── Main content ── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-16 lg:px-24 pt-28 pb-24">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-16 lg:px-24 pt-24 lg:pt-28 pb-16 lg:pb-24">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-6 lg:gap-8">
 
           {/* ═══════ LEFT: Copy ═══════ */}
           <div className="flex-1 max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start">
 
             {/* Status badge */}
             <div
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-accent/25 mb-8 select-none"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-accent/25 mb-6 lg:mb-8 select-none"
               style={{ background: "rgba(0,229,204,0.06)" }}
               data-aos="fade-up"
               data-aos-delay="0"
@@ -191,7 +191,7 @@ export function Home() {
             <img
               src={avatar}
               alt="Developer Illustration"
-              className="relative z-10 w-full max-w-[480px] object-contain hover:scale-[1.02] transition-transform duration-700"
+              className="relative z-10 w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[480px] object-contain hover:scale-[1.02] transition-transform duration-700"
               style={{ filter: "drop-shadow(0 0 60px rgba(0,229,204,0.12))" }}
             />
           </div>
@@ -199,10 +199,10 @@ export function Home() {
       </div>
 
       {/* ── Bottom scroll cue ── */}
-      {/* Positioned at bottom-28 so cookie banner (fixed bottom-0 ~80px tall) does not cover it */}
+      {/* Cookie banner sits in the bottom-right corner, so the cue can stay near the bottom */}
       <div 
         onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-        className="hidden lg:flex absolute bottom-28 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity duration-300 cursor-pointer select-none z-40"
+        className="hidden lg:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity duration-300 cursor-pointer select-none z-40"
       >
         <div className="flex flex-col items-center gap-1.5 animate-float">
           <span className="text-[9px] font-black uppercase tracking-[0.3em] text-blue-100/60 mb-0.5">{t("home.scroll")}</span>

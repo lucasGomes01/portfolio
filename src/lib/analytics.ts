@@ -180,3 +180,70 @@ export function grantAnalyticsConsent() {
     "consent"
   );
 }
+
+/**
+ * Scroll engagement:
+ * - tag `scroll_depth` with the deepest bucket reached (0/25/50/75/100%)
+ * - event `scroll_<n>` when each bucket is first reached
+ * - event `section_view:<id>` when a section reaches the middle of the screen
+ * - tag `last_section` with the deepest section seen
+ * These let you filter recordings in Clarity (e.g. sessions that never got past the hero).
+ */
+export function initScrollTracking(sectionIds: string[]) {
+  if (!enabled) return () => {};
+
+  const buckets = [25, 50, 75, 100];
+  let maxBucket = 0;
+  setTag("scroll_depth", "0");
+
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const pct = (window.scrollY / scrollable) * 100;
+    for (const b of buckets) {
+      if (pct >= b - 2 && b > maxBucket) {
+        maxBucket = b;
+        trackEvent(`scroll_${b}`);
+        setTag("scroll_depth", String(b));
+      }
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const seen = new Set<string>();
+  let deepestIndex = -1;
+  const observer =
+    typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const id = entry.target.id;
+              if (!entry.isIntersecting || seen.has(id)) continue;
+              seen.add(id);
+              trackEvent(`section_view:${id}`);
+              const index = sectionIds.indexOf(id);
+              if (index > deepestIndex) {
+                deepestIndex = index;
+                setTag("last_section", id);
+              }
+            }
+          },
+          // Fires once the section reaches the middle of the viewport, which also
+          // works for sections taller than the screen.
+          { rootMargin: "0px 0px -50% 0px", threshold: 0 }
+        )
+      : null;
+
+  if (observer) {
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+  }
+
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    observer?.disconnect();
+  };
+}

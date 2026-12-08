@@ -8,6 +8,7 @@ import { Skills } from "./sections/skills/Skills";
 import { Contact } from "./sections/Contact/Contact";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
+import { initScrollTracking } from "./lib/analytics";
 
 import 'aos/dist/aos.css';
 
@@ -18,6 +19,8 @@ function App() {
       once: true,
     });
   }, []);
+
+  useEffect(() => initScrollTracking(["home", "about", "projects", "skills", "contact"]), []);
 
   return (
     <div style={{ background: "var(--color-dark-bg)", minHeight: "100vh" }}>
