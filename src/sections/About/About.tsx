@@ -2,6 +2,7 @@ import mePhoto from "../../assets/me.webp";
 import { useTranslation } from "react-i18next";
 import { Code2, Briefcase, Layers, Download } from "lucide-react";
 import { useCVRole } from "../../hooks/useCVRole";
+import { trackEvent, upgradeSession } from "../../lib/analytics";
 
 export function About() {
   const { t } = useTranslation();
@@ -129,6 +130,7 @@ export function About() {
           <a
             href={cvPath}
             download={cvFilename}
+            onClick={() => { trackEvent("cv_download:about"); upgradeSession("cv_download"); }}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-all hover:-translate-y-1 border border-accent/30 hover:border-accent text-white hover:text-accent cursor-pointer"

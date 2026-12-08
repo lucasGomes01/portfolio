@@ -2,6 +2,7 @@ import { Mail, MapPin, Send, MessageSquare, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { trackEvent, upgradeSession } from "../../lib/analytics";
 import { Turnstile } from "@marsidev/react-turnstile";
 
 export function Contact() {
@@ -70,6 +71,8 @@ export function Contact() {
         () => {
           setSending(false);
           setSent(true);
+          trackEvent("contact_form_sent");
+          upgradeSession("contact_form_sent");
           formRef.current?.reset();
           setEmailValue("");
           // Reset the success button state after 5 seconds
@@ -79,6 +82,7 @@ export function Contact() {
         },
         (error) => {
           console.error(error);
+          trackEvent("contact_form_error");
           setSending(false);
           setError(t("contact.sendError") || "An error occurred, please try again later.");
         }

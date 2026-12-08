@@ -2,6 +2,7 @@ import { BarChart3, Layout, Lock, ExternalLink, X, Globe, ArrowRight, ChevronLef
 import { useTranslation } from "react-i18next";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { trackEvent } from "../../lib/analytics";
 
 const GithubIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -105,6 +106,7 @@ export function Projects() {
   const openProject = (project: typeof projects[0]) => {
     setCurrentImageIndex(0);
     setSelectedProject(project);
+    trackEvent(`project_open:${project.id}:${project.title}`);
   };
 
   // Prevent background scrolling when modal is open

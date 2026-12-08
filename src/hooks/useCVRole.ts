@@ -1,13 +1,5 @@
 import { useEffect, useState } from "react";
-import { clarity } from "react-microsoft-clarity";
-
-function safeSetClarityTag(key: string, value: string) {
-  try {
-    clarity.setTag(key, value);
-  } catch (e) {
-    console.warn(`Clarity tag error [${key}]:`, e);
-  }
-}
+import { setIdentityLabel, setTag as safeSetClarityTag, trackEvent, upgradeSession } from "../lib/analytics";
 
 function setWithExpiry(key: string, value: string, ttlDays: number | null) {
   const now = new Date();
@@ -55,10 +47,15 @@ function resolveRole(searchParams: URLSearchParams): CVRole {
   return getWithExpiry("cv_role") === "backend" ? "backend" : "fullstack";
 }
 
+// useCVRole is used by several sections; tracking must run only once per page load.
+let trackingDone = false;
+
 export function useCVRole() {
   const [role] = useState<CVRole>(() => resolveRole(new URLSearchParams(window.location.search)));
 
   useEffect(() => {
+    if (trackingDone) return;
+    trackingDone = true;
     const searchParams = new URLSearchParams(window.location.search);
 
     if (hasBackendParam(searchParams)) setWithExpiry("cv_role", "backend", 5);
@@ -82,9 +79,17 @@ export function useCVRole() {
       sessionStorage.setItem("utm_campaign", utmCampaign);
     }
 
-    const savedUtmSource = sessionStorage.getItem("utm_source");
-    if (savedUtmSource && !utmSource) {
-      safeSetClarityTag("utm_source", savedUtmSource);
+    if (!utmSource) {
+      const savedUtmSource = sessionStorage.getItem("utm_source");
+      if (savedUtmSource) safeSetClarityTag("utm_source", savedUtmSource);
+    }
+    if (!utmMedium) {
+      const savedUtmMedium = sessionStorage.getItem("utm_medium");
+      if (savedUtmMedium) safeSetClarityTag("utm_medium", savedUtmMedium);
+    }
+    if (!utmCampaign) {
+      const savedUtmCampaign = sessionStorage.getItem("utm_campaign");
+      if (savedUtmCampaign) safeSetClarityTag("utm_campaign", savedUtmCampaign);
     }
 
     // ── Custom access token (tk) ───────────────────────────────
@@ -93,14 +98,15 @@ export function useCVRole() {
       const ttl = token === "TesteLucas" ? null : 5;
       setWithExpiry("cv_tk", token, ttl);
       safeSetClarityTag("cv_tk", token);
-      try {
-        clarity.setEvent(`token:${token}`);
-      } catch (e) {
-        console.warn("Clarity event error:", e);
-      }
+      setIdentityLabel(token);
+      trackEvent(`token:${token}`);
+      upgradeSession("token_visit");
     } else {
       const savedToken = getWithExpiry("cv_tk");
-      if (savedToken) safeSetClarityTag("cv_tk", savedToken);
+      if (savedToken) {
+        safeSetClarityTag("cv_tk", savedToken);
+        setIdentityLabel(savedToken);
+      }
     }
   }, [role]);
 
