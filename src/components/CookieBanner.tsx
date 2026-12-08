@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Check, X } from 'lucide-react';
-import { setAnalyticsConsent } from '../lib/analytics';
+import { grantAnalyticsConsent } from '../lib/analytics';
 
 export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -16,13 +16,13 @@ export function CookieBanner() {
 
   const handleAccept = () => {
     localStorage.setItem('cookie_consent', 'true');
-    setAnalyticsConsent(true);
+    grantAnalyticsConsent();
     setIsVisible(false);
   };
 
   const handleDecline = () => {
     localStorage.setItem('cookie_consent', 'false');
-    setAnalyticsConsent(false);
+    grantAnalyticsConsent();
     setIsVisible(false);
   };
 

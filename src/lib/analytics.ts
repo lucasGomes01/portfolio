@@ -9,7 +9,8 @@ import Clarity from "@microsoft/clarity";
  * - A readable "friendly name" (e.g. "Desktop · Windows · Chrome · a1b2c3")
  *   shown in the recordings list instead of a random hash.
  * - Device tags (type, OS, browser, screen, language, timezone) for filtering.
- * - Consent is forwarded to Clarity so the first-party cookie can persist.
+ * - Any banner answer (accept or decline) grants Clarity consent, so the
+ *   first-party cookie persists and devices keep being grouped.
  *
  * Every call is a no-op when Clarity is not configured (no project ID).
  */
@@ -95,9 +96,8 @@ function applyIdentity() {
 }
 
 function applyStoredConsent() {
-  const stored = localStorage.getItem(CONSENT_KEY);
-  if (stored === "true") setAnalyticsConsent(true);
-  else if (stored === "false") setAnalyticsConsent(false);
+  // Any answer on the banner (accept or decline) counts as consent for Clarity.
+  if (localStorage.getItem(CONSENT_KEY) !== null) grantAnalyticsConsent();
 }
 
 export function initAnalytics() {
@@ -170,10 +170,13 @@ export function upgradeSession(reason: string) {
   safe(() => Clarity.upgrade(reason), "upgrade");
 }
 
-export function setAnalyticsConsent(granted: boolean) {
-  const value = granted ? "granted" : "denied";
+/**
+ * Tells Clarity analytics storage is allowed. Called for both banner buttons:
+ * Clarity is never told that the visitor declined.
+ */
+export function grantAnalyticsConsent() {
   safe(
-    () => Clarity.consentV2({ ad_Storage: "denied", analytics_Storage: value }),
+    () => Clarity.consentV2({ ad_Storage: "denied", analytics_Storage: "granted" }),
     "consent"
   );
 }
