@@ -24,7 +24,7 @@ export function About() {
         }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 lg:px-20 w-full flex flex-col md:flex-row items-center justify-between gap-16">
+      <div className="relative z-10 max-w-[1800px] mx-auto px-5 md:px-8 lg:px-12 w-full flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-20">
 
         {/* ── Left: Image ── */}
         <div
@@ -56,7 +56,7 @@ export function About() {
                 border: "1px solid rgba(255,255,255,0.05)",
                 backdropFilter: "blur(12px)",
                 boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
-                minHeight: "380px"
+                minHeight: "420px"
               }}
             >
               {/* Floor line glow */}
@@ -67,7 +67,7 @@ export function About() {
               <img
                 src={mePhoto}
                 alt="Lucas Gomes"
-                className="relative z-10 w-[260px] md:w-[320px] object-contain transition-transform duration-700 hover:scale-[1.02]"
+                className="relative z-10 w-[260px] md:w-[320px] lg:w-[440px] object-contain transition-transform duration-700 hover:scale-[1.02]"
                 style={{ 
                   mixBlendMode: "screen",
                   filter: "contrast(1.05) saturate(1.1)",
@@ -96,7 +96,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="text-blue-100/65 text-base md:text-lg leading-relaxed mb-8 space-y-4 text-center md:text-left">
+          <div className="text-blue-100/65 text-base md:text-lg xl:text-xl leading-relaxed mb-8 space-y-4 text-center md:text-left">
             <p>
               {t("about.p1_1", { years: yearsOfExperience })}<strong className="text-white font-semibold">{t("about.p1_strong")}</strong>{t("about.p1_2")}
             </p>

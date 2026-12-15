@@ -61,11 +61,11 @@ export function Home() {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
       {/* ── Main content ── */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-16 lg:px-24 pt-24 lg:pt-28 pb-16 lg:pb-24">
+      <div className="relative z-10 max-w-[1800px] mx-auto w-full px-5 md:px-8 lg:px-12 pt-24 lg:pt-28 pb-16 lg:pb-24">
         <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-6 lg:gap-8">
 
           {/* ═══════ LEFT: Copy ═══════ */}
-          <div className="flex-1 max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div className="flex-1 max-w-3xl text-center lg:text-left flex flex-col items-center lg:items-start">
 
             {/* Status badge */}
             <div
@@ -82,7 +82,7 @@ export function Home() {
             {/* Headline */}
             <h1
               className="font-black tracking-tight leading-[1.1] mb-6 whitespace-nowrap"
-              style={{ fontSize: "clamp(1.5rem, 3vw, 2.6rem)" }}
+              style={{ fontSize: "clamp(1.5rem, 3.4vw, 3.5rem)" }}
               data-aos="fade-up"
               data-aos-delay="100"
             >
@@ -98,7 +98,7 @@ export function Home() {
 
             {/* Role */}
             <p
-              className="text-blue-100/50 text-lg leading-relaxed mb-8 max-w-[570px]"
+              className="text-blue-100/50 text-lg xl:text-xl leading-relaxed mb-8 max-w-[640px]"
               data-aos="fade-up"
               data-aos-delay="250"
             >
@@ -191,7 +191,7 @@ export function Home() {
             <img
               src={avatar}
               alt="Developer Illustration"
-              className="relative z-10 w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[480px] object-contain hover:scale-[1.02] transition-transform duration-700"
+              className="relative z-10 w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[min(640px,62vh)] object-contain hover:scale-[1.02] transition-transform duration-700"
               style={{ filter: "drop-shadow(0 0 60px rgba(0,229,204,0.12))" }}
             />
           </div>

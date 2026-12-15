@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { Logo } from './Logo';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,10 +36,11 @@ export function Header() {
         isScrolled ? 'py-4 bg-[#050b14]/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-accent/10' : 'py-6 bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-20 flex items-center justify-between gap-4">
+      <div className="max-w-[1800px] mx-auto px-5 md:px-8 lg:px-12 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="#" className="text-2xl font-bold tracking-tighter text-white whitespace-nowrap drop-shadow-[0_0_10px_rgba(0,229,204,0.3)]">
-          Lucas <span className="text-accent">Gomes</span>
+        <a href="#" aria-label="Lucas Gomes" className="flex items-center gap-3 text-2xl font-bold tracking-tighter text-white whitespace-nowrap drop-shadow-[0_0_10px_rgba(0,229,204,0.3)]">
+          <Logo size={36} />
+          <span>Lucas <span className="text-accent">Gomes</span></span>
         </a>
 
         {/* Desktop Nav */}
@@ -89,4 +91,4 @@ export function Header() {
     </header>
   );
 }
-
+
