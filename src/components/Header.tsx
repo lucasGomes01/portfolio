@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { Logo } from './Logo';
+import { Wordmark } from './Logo';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,9 +38,8 @@ export function Header() {
     >
       <div className="max-w-[1800px] mx-auto px-5 md:px-8 lg:px-12 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="#" aria-label="Lucas Gomes" className="flex items-center gap-3 text-2xl font-bold tracking-tighter text-white whitespace-nowrap drop-shadow-[0_0_10px_rgba(0,229,204,0.3)]">
-          <Logo size={36} />
-          <span>Lucas <span className="text-accent">Gomes</span></span>
+        <a href="#" aria-label="Lucas Gomes" className="flex items-center shrink-0 drop-shadow-[0_0_10px_rgba(0,229,204,0.3)]">
+          <Wordmark className="h-5 md:h-7 w-auto" />
         </a>
 
         {/* Desktop Nav */}

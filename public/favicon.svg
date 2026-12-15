@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="lg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00E5CC"/>
-      <stop offset="1" stop-color="#3b82f6"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#050b14" stroke="url(#lg-grad)" stroke-width="2.5"/>
-  <g fill="none" stroke="url(#lg-grad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 19 V44 H26"/>
-    <path d="M47.5 22.5 A11.5 11.5 0 1 0 50.5 33 H41"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="lg-grad" x1="0" y1="0" x2="90" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="#00E5CC"/><stop offset="1" stop-color="#3b82f6"/></linearGradient><linearGradient id="lg-border" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00E5CC"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect x="3" y="3" width="114" height="114" rx="28" fill="#050b14" stroke="url(#lg-border)" stroke-width="5"/><g transform="translate(22.2 34.8) scale(0.84)"><polygon fill="#ffffff" points="0,0 11,0 11,60 0,60"/><polygon fill="#ffffff" points="16,49 38,49 33,60 16,60"/><path fill="none" stroke="url(#lg-grad)" stroke-width="11" stroke-linejoin="bevel" d="M 90 5.5 H 76 A 24.5 24.5 0 0 0 51.74 26.59"/><path fill="none" stroke="url(#lg-grad)" stroke-width="11" stroke-linejoin="bevel" d="M 51.74 33.41 A 24.5 24.5 0 0 0 76 54.5 H 84.5 V 30.5 H 70"/></g></svg>
