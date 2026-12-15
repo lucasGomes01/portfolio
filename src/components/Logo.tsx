@@ -1,77 +1,49 @@
 import { useId } from "react";
 
 /*
- * Brand marks, generated from geometric "stencil" glyphs (thick strokes, cut
- * gaps, slanted terminals). Same artwork as public/favicon.svg.
+ * Brand marks in "terminal" style. The wordmark is JetBrains Mono Bold
+ * converted to paths (no font download needed). Same icon as public/favicon.svg.
  */
 
 type MarkProps = { height?: number; className?: string; title?: string };
 
-/** "LUCAS GOMES" wordmark: white + accent gradient. */
+/** "> lucas_gomes" prompt with a blinking cursor (see .logo-cursor in index.css). */
 export function Wordmark({ height = 26, className, title = "Lucas Gomes" }: MarkProps) {
-  const gid = useId();
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="-1 -1 526 62"
+      viewBox="0 -770 8272.0 1070"
       height={height}
       className={className}
       role="img"
       aria-label={title}
     >
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="524" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0.45" stopColor="#00E5CC" />
-          <stop offset="1" stopColor="#3b82f6" />
-        </linearGradient>
-      </defs>
-      <polygon fill="#ffffff" points="0,0 11,0 11,60 0,60"/>
-<polygon fill="#ffffff" points="16,49 38,49 33,60 16,60"/>
-<polygon fill="#ffffff" points="79,0 90,0 90,60 79,60"/>
-<path fill="none" stroke="#ffffff" strokeWidth="11" strokeLinejoin="bevel" d="M 51.5 0 V 38 A 16.5 16.5 0 0 0 68 54.5 H 73.5"/>
-<path fill="none" stroke="#ffffff" strokeWidth="11" strokeLinejoin="bevel" d="M 138 5.5 H 128 A 24.5 24.5 0 0 0 103.74 26.59"/>
-<path fill="none" stroke="#ffffff" strokeWidth="11" strokeLinejoin="bevel" d="M 103.74 33.41 A 24.5 24.5 0 0 0 128 54.5 H 138"/>
-<polygon fill="#ffffff" points="146,60 165,0 177,0 196,60 184,60 171,19 158,60"/>
-<path fill="none" stroke="#ffffff" strokeWidth="11" strokeLinejoin="bevel" d="M 244 5.5 H 221.25 A 12.25 12.25 0 0 0 221.25 30"/>
-<path fill="none" stroke="#ffffff" strokeWidth="11" strokeLinejoin="bevel" d="M 226.75 30 A 12.25 12.25 0 0 1 226.75 54.5 H 204"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 304 5.5 H 290 A 24.5 24.5 0 0 0 265.74 26.59"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 265.74 33.41 A 24.5 24.5 0 0 0 290 54.5 H 298.5 V 30.5 H 284"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 323.92 10.69 A 24.5 24.5 0 0 1 358.31 45.08"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 354.08 49.31 A 24.5 24.5 0 0 1 319.69 14.92"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 379.5 60 V 5.5 L 400 36"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 406 36 L 426.5 5.5 V 60"/>
-<polygon fill={`url(#${gid})`} points="440,0 451,0 451,60 440,60"/>
-<polygon fill={`url(#${gid})`} points="456,0 476,0 472,11 456,11"/>
-<polygon fill={`url(#${gid})`} points="456,24.5 472,24.5 468,35.5 456,35.5"/>
-<polygon fill={`url(#${gid})`} points="456,49 476,49 472,60 456,60"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 524 5.5 H 501.25 A 12.25 12.25 0 0 0 501.25 30"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 506.75 30 A 12.25 12.25 0 0 1 506.75 54.5 H 484"/>
-
+      <path fill="#00E5CC" d="M76 -56V-171L366 -305Q386 -314 405.5 -320.5Q425 -327 436 -329Q425 -331 405.0 -336.5Q385 -342 366 -351L76 -486V-603L524 -392V-267Z" />
+      <path fill="#ffffff" d="M1584 0Q1530 0 1489.5 -22.0Q1449 -44 1426.0 -84.5Q1403 -125 1403 -178V-617H1227V-730H1528V-178Q1528 -148 1545.5 -130.5Q1563 -113 1593 -113H1759V0Z M2100 10Q1995 10 1935.0 -48.5Q1875 -107 1875 -208V-550H2000V-209Q2000 -156 2026.0 -127.5Q2052 -99 2100 -99Q2147 -99 2173.5 -127.5Q2200 -156 2200 -209V-550H2325V-208Q2325 -107 2264.0 -48.5Q2203 10 2100 10Z M2703 10Q2633 10 2580.5 -16.5Q2528 -43 2499.0 -91.5Q2470 -140 2470 -206V-344Q2470 -411 2499.0 -459.0Q2528 -507 2580.5 -533.5Q2633 -560 2703 -560Q2807 -560 2869.0 -506.5Q2931 -453 2934 -361H2809Q2806 -404 2778.5 -427.5Q2751 -451 2703 -451Q2653 -451 2624.0 -423.5Q2595 -396 2595 -345V-206Q2595 -155 2624.0 -127.0Q2653 -99 2703 -99Q2751 -99 2778.5 -122.5Q2806 -146 2809 -189H2934Q2931 -97 2869.0 -43.5Q2807 10 2703 10Z M3239 10Q3154 10 3105.0 -35.0Q3056 -80 3056 -156Q3056 -237 3110.0 -281.0Q3164 -325 3263 -325H3400V-372Q3400 -412 3374.0 -434.5Q3348 -457 3303 -457Q3262 -457 3235.0 -439.0Q3208 -421 3203 -390H3081Q3090 -468 3151.0 -514.0Q3212 -560 3307 -560Q3408 -560 3466.5 -509.5Q3525 -459 3525 -373V0H3404V-96H3384L3404 -123Q3404 -62 3359.0 -26.0Q3314 10 3239 10ZM3280 -84Q3333 -84 3366.5 -111.0Q3400 -138 3400 -181V-248H3265Q3227 -248 3204.0 -226.0Q3181 -204 3181 -168Q3181 -129 3207.5 -106.5Q3234 -84 3280 -84Z M3879 9Q3816 9 3769.0 -11.0Q3722 -31 3695.5 -66.5Q3669 -102 3667 -150H3792Q3794 -124 3817.5 -108.0Q3841 -92 3879 -92H3923Q3969 -92 3992.0 -110.0Q4015 -128 4015 -159Q4015 -188 3994.5 -204.5Q3974 -221 3931 -226L3863 -236Q3769 -249 3725.0 -286.0Q3681 -323 3681 -397Q3681 -474 3733.0 -516.5Q3785 -559 3886 -559H3924Q4016 -559 4071.0 -518.0Q4126 -477 4130 -408H4005Q4002 -430 3980.5 -444.0Q3959 -458 3924 -458H3886Q3843 -458 3823.5 -442.5Q3804 -427 3804 -397Q3804 -369 3821.0 -355.5Q3838 -342 3876 -336L3947 -326Q4045 -312 4091.5 -273.5Q4138 -235 4138 -160Q4138 -80 4083.5 -35.5Q4029 9 3923 9Z" />
+      <path fill="#64748b" d="M4260 138V25H4740V138Z" />
+      <path fill="#ffffff" d="M4952 180V76H5115Q5157 76 5178.0 55.5Q5199 35 5199 -3V-44L5201 -147H5174L5201 -174Q5201 -107 5161.5 -69.5Q5122 -32 5055 -32Q4971 -32 4921.5 -89.0Q4872 -146 4872 -243V-350Q4872 -446 4921.5 -503.0Q4971 -560 5055 -560Q5122 -560 5161.5 -522.5Q5201 -485 5201 -418L5174 -445H5201L5198 -550H5323V0Q5323 83 5268.0 131.5Q5213 180 5117 180ZM5097 -140Q5145 -140 5171.5 -168.5Q5198 -197 5198 -248V-344Q5198 -395 5171.5 -423.5Q5145 -452 5097 -452Q5049 -452 5023.0 -424.0Q4997 -396 4997 -344V-248Q4997 -196 5023.0 -168.0Q5049 -140 5097 -140Z M5700 9Q5630 9 5578.5 -17.5Q5527 -44 5498.5 -92.5Q5470 -141 5470 -207V-343Q5470 -409 5498.5 -457.5Q5527 -506 5578.5 -532.5Q5630 -559 5700 -559Q5771 -559 5822.0 -532.5Q5873 -506 5901.5 -457.5Q5930 -409 5930 -344V-207Q5930 -141 5901.5 -92.5Q5873 -44 5822.0 -17.5Q5771 9 5700 9ZM5700 -100Q5750 -100 5777.5 -127.5Q5805 -155 5805 -207V-343Q5805 -396 5777.5 -423.0Q5750 -450 5700 -450Q5651 -450 5623.0 -423.0Q5595 -396 5595 -343V-207Q5595 -155 5623.0 -127.5Q5651 -100 5700 -100Z M6052 0V-550H6154V-476H6175L6158 -458Q6158 -504 6184.0 -532.0Q6210 -560 6251 -560Q6295 -560 6319.5 -524.0Q6344 -488 6344 -427L6322 -476H6356L6343 -458Q6343 -504 6369.0 -532.0Q6395 -560 6438 -560Q6489 -560 6519.0 -522.0Q6549 -484 6549 -419V0H6439V-414Q6439 -441 6427.0 -456.5Q6415 -472 6392 -472Q6370 -472 6357.5 -457.0Q6345 -442 6345 -414V0H6255V-414Q6255 -442 6243.0 -457.0Q6231 -472 6208 -472Q6185 -472 6173.5 -457.0Q6162 -442 6162 -414V0Z M6901 10Q6831 10 6779.0 -17.0Q6727 -44 6698.5 -92.5Q6670 -141 6670 -206V-344Q6670 -409 6698.5 -457.5Q6727 -506 6779.0 -533.0Q6831 -560 6901 -560Q6970 -560 7021.5 -533.0Q7073 -506 7101.5 -457.5Q7130 -409 7130 -344V-245H6791V-206Q6791 -148 6819.0 -118.5Q6847 -89 6902 -89Q6944 -89 6970.0 -103.5Q6996 -118 7003 -146H7126Q7112 -75 7050.5 -32.5Q6989 10 6901 10ZM7009 -315V-345Q7009 -402 6982.0 -432.5Q6955 -463 6901 -463Q6847 -463 6819.0 -432.0Q6791 -401 6791 -344V-323L7018 -325Z M7479 9Q7416 9 7369.0 -11.0Q7322 -31 7295.5 -66.5Q7269 -102 7267 -150H7392Q7394 -124 7417.5 -108.0Q7441 -92 7479 -92H7523Q7569 -92 7592.0 -110.0Q7615 -128 7615 -159Q7615 -188 7594.5 -204.5Q7574 -221 7531 -226L7463 -236Q7369 -249 7325.0 -286.0Q7281 -323 7281 -397Q7281 -474 7333.0 -516.5Q7385 -559 7486 -559H7524Q7616 -559 7671.0 -518.0Q7726 -477 7730 -408H7605Q7602 -430 7580.5 -444.0Q7559 -458 7524 -458H7486Q7443 -458 7423.5 -442.5Q7404 -427 7404 -397Q7404 -369 7421.0 -355.5Q7438 -342 7476 -336L7547 -326Q7645 -312 7691.5 -273.5Q7738 -235 7738 -160Q7738 -80 7683.5 -35.5Q7629 9 7523 9Z" />
+      <rect className="logo-cursor" x="7890.0" y="-730" width="372.0" height="730" rx="40" fill="#00E5CC" />
     </svg>
   );
 }
 
-/** "LG" monogram in a rounded square (app icon / favicon). */
+/** Terminal-window icon ("&gt;_"), used as app icon / favicon. */
 export function LogoMark({ height = 36, className }: MarkProps) {
   const gid = useId();
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width={height} height={height} className={className} aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width={height} height={height} className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="90" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0.35" stopColor="#00E5CC" />
-          <stop offset="1" stopColor="#3b82f6" />
-        </linearGradient>
-        <linearGradient id={`${gid}b`} x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gid} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#00E5CC" />
           <stop offset="1" stopColor="#3b82f6" />
         </linearGradient>
       </defs>
-      <rect x="3" y="3" width="114" height="114" rx="28" fill="#050b14" stroke={`url(#${gid}b)`} strokeWidth="5"/>
-<g transform="translate(22.2 34.8) scale(0.84)"><polygon fill="#ffffff" points="0,0 11,0 11,60 0,60"/>
-<polygon fill="#ffffff" points="16,49 38,49 33,60 16,60"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 90 5.5 H 76 A 24.5 24.5 0 0 0 51.74 26.59"/>
-<path fill="none" stroke={`url(#${gid})`} strokeWidth="11" strokeLinejoin="bevel" d="M 51.74 33.41 A 24.5 24.5 0 0 0 76 54.5 H 84.5 V 30.5 H 70"/>
-</g>
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#050b14" stroke={`url(#${gid})`} strokeWidth="3"/>
+      <circle cx="13" cy="12.5" r="2.6" fill="#ff5f57"/>
+      <circle cx="21" cy="12.5" r="2.6" fill="#febc2e"/>
+      <circle cx="29" cy="12.5" r="2.6" fill="#28c840"/>
+      <path d="M14 27 L25 36 L14 45" fill="none" stroke="#00E5CC" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <rect x="30" y="41" width="20" height="5.5" rx="2.75" fill="#3b82f6"/>
     </svg>
   );
 }

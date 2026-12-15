@@ -98,3 +98,15 @@ body {
     transform: none;
   }
 }
+
+/* Blinking terminal cursor in the logo */
+@keyframes logo-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-cursor {
+    animation: logo-blink 1.1s step-end infinite;
+  }
+}
