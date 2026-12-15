@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { trackEvent } from "../../lib/analytics";
+import { asset } from "../../lib/asset";
 
 const GithubIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,6 +45,11 @@ const SmartImage = ({ src, alt, className, ...props }: SmartImageProps) => {
       alt={alt}
       className={className}
       onError={handleError}
+      // Screenshots are ~1600x945: reserves the space and only loads them near the viewport
+      width={1600}
+      height={945}
+      loading="lazy"
+      decoding="async"
       {...props}
     />
   );
@@ -62,23 +68,23 @@ export function Projects() {
   const projectsList = t("projects.list", { returnObjects: true }) as Array<{ title: string; desc: string; active?: boolean; liveLink?: string; githubLink?: string }>;
 
   const projectImages = [
-    `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_list.png`,
-    `${import.meta.env.BASE_URL}/projects/chart_maker/chart_maker_home.webp`
+    asset("projects/mentoria_ai/mentoria_ia_list.webp"),
+    asset("projects/chart_maker/chart_maker_home.webp")
   ];
 
   const projectGalleries = [
     [
-      `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_list.png`,
-      `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_list_RAG.webp`,
-      `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_list_RAG_2.webp`,
-      `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_login.png`,
-      `${import.meta.env.BASE_URL}/projects/mentoria_ai/mentoria_ia_cadastro.webp`,
+      asset("projects/mentoria_ai/mentoria_ia_list.webp"),
+      asset("projects/mentoria_ai/mentoria_ia_list_RAG.webp"),
+      asset("projects/mentoria_ai/mentoria_ia_list_RAG_2.webp"),
+      asset("projects/mentoria_ai/mentoria_ia_login.webp"),
+      asset("projects/mentoria_ai/mentoria_ia_cadastro.webp"),
     ],
     [
-      `${import.meta.env.BASE_URL}/projects/chart_maker/chart_maker_home.webp`,
-      `${import.meta.env.BASE_URL}/projects/chart_maker/chart_maker_list.webp`,
-      `${import.meta.env.BASE_URL}/projects/chart_maker/chart_maker_new.webp`,
-      `${import.meta.env.BASE_URL}/projects/chart_maker/chart_maker_charts.webp`,
+      asset("projects/chart_maker/chart_maker_home.webp"),
+      asset("projects/chart_maker/chart_maker_list.webp"),
+      asset("projects/chart_maker/chart_maker_new.webp"),
+      asset("projects/chart_maker/chart_maker_charts.webp"),
     ]
   ];
 
@@ -508,7 +514,7 @@ export function Projects() {
               <div className="w-full lg:w-[min(480px,calc((88dvh_-_190px)*16/9))] shrink-0 flex flex-col gap-3">
                 {/* Main Active Image */}
                 <div className="w-full aspect-video shrink-0 rounded-xl overflow-hidden border border-[#10B981]/20 shadow-[0_0_20px_rgba(16,185,129,0.1)] relative group/image bg-[#020c06]">
-                  <SmartImage src={selectedProject.gallery[currentImageIndex]} alt={selectedProject.title} className="w-full h-full object-cover" />
+                  <SmartImage src={selectedProject.gallery[currentImageIndex]} alt={selectedProject.title} className="w-full h-full object-cover" loading="eager" />
 
                   {selectedProject.gallery.length > 1 && (
                     <>

@@ -13,7 +13,14 @@ import Clarity from "@microsoft/clarity";
  *   first-party cookie persists and devices keep being grouped.
  *
  * Every call is a no-op when Clarity is not configured (no project ID).
+ *
+ * Loading: the Clarity command queue is created right away, so tags and
+ * events from the first second are kept, but the Clarity and Google Tag
+ * Manager scripts are only downloaded once the first screen has loaded
+ * (window "load" + browser idle), so they do not compete with the page.
  */
+
+const GTM_ID = "GTM-M37ZRB3F";
 
 const DEVICE_ID_KEY = "device_id";
 const CONSENT_KEY = "cookie_consent";
@@ -100,11 +107,51 @@ function applyStoredConsent() {
   if (localStorage.getItem(CONSENT_KEY) !== null) grantAnalyticsConsent();
 }
 
-export function initAnalytics() {
-  const projectId = import.meta.env.VITE_CLARITY_PROJECT_ID;
-  if (!projectId || typeof window === "undefined") return;
+/** Runs `fn` after the page's own resources finished loading and the browser is idle. */
+function afterPageLoad(fn: () => void) {
+  const idle = () => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout: 3000 });
+    else setTimeout(fn, 1);
+  };
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+}
 
-  Clarity.init(projectId);
+function loadGoogleTagManager() {
+  const w = window as Window & { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  // Keep the real navigation start, so GTM timings stay comparable.
+  w.dataLayer.push({ "gtm.start": performance.timeOrigin || Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(script);
+}
+
+/**
+ * Same queue Clarity's own loader installs: commands sent before the script
+ * arrives are stored and replayed by Clarity when it loads.
+ */
+function installClarityQueue() {
+  type Queue = ((...args: unknown[]) => void) & { q?: unknown[] };
+  const w = window as unknown as Window & { clarity?: Queue };
+  if (w.clarity) return;
+  const queue: Queue = function () {
+    // eslint-disable-next-line prefer-rest-params -- same shape as Clarity's official snippet
+    (queue.q = queue.q || []).push(arguments);
+  };
+  w.clarity = queue;
+}
+
+export function initAnalytics() {
+  if (typeof window === "undefined") return;
+  afterPageLoad(loadGoogleTagManager);
+
+  const projectId = import.meta.env.VITE_CLARITY_PROJECT_ID;
+  if (!projectId) return;
+
+  installClarityQueue();
+  afterPageLoad(() => Clarity.init(projectId));
   enabled = true;
 
   deviceId = getOrCreateDeviceId();

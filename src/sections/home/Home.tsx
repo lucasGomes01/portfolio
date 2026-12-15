@@ -1,4 +1,4 @@
-import avatar from "../../assets/avatar.webp";
+import { asset } from "../../lib/asset";
 import { ArrowRight, Download, ChevronDown, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCVRole } from "../../hooks/useCVRole";
@@ -188,8 +188,15 @@ export function Home() {
             />
 
             {/* Main developer illustration (icons already embedded in image) */}
+            {/* Largest element of the first screen: sized variants + high priority */}
             <img
-              src={avatar}
+              src={asset("images/avatar-800.webp")}
+              srcSet={`${asset("images/avatar-480.webp")} 480w, ${asset("images/avatar-800.webp")} 800w`}
+              sizes="(min-width: 1024px) 640px, (min-width: 640px) 300px, 200px"
+              width={800}
+              height={800}
+              fetchPriority="high"
+              decoding="async"
               alt="Developer Illustration"
               className="relative z-10 w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[min(640px,62vh)] object-contain hover:scale-[1.02] transition-transform duration-700"
               style={{ filter: "drop-shadow(0 0 60px rgba(0,229,204,0.12))" }}

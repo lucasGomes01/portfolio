@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim"; // Versão leve da lib
+import { asset } from "../lib/asset";
 
 export function FloatingIcons() {
     const [init, setInit] = useState(false);
@@ -31,28 +32,28 @@ export function FloatingIcons() {
                         options: {
                             image: [
                                 // Frontend
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",                      width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",             width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",             width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",                       width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",                         width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg",                     width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",                         width: 100, height: 100 },
+                                { src: asset("icons/skills/react.svg"),                      width: 100, height: 100 },
+                                { src: asset("icons/skills/javascript.svg"),             width: 100, height: 100 },
+                                { src: asset("icons/skills/typescript.svg"),             width: 100, height: 100 },
+                                { src: asset("icons/skills/html5.svg"),                       width: 100, height: 100 },
+                                { src: asset("icons/skills/css3.svg"),                         width: 100, height: 100 },
+                                { src: asset("icons/skills/jquery.svg"),                     width: 100, height: 100 },
+                                { src: asset("icons/skills/expo.svg"),                         width: 100, height: 100 },
 
                                 // Backend & Data
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",                     width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg",             width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",             width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg",       width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",                 width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg", width: 100, height: 100 },
+                                { src: asset("icons/skills/csharp.svg"),                     width: 100, height: 100 },
+                                { src: asset("icons/skills/dotnetcore.svg"),             width: 100, height: 100 },
+                                { src: asset("icons/skills/postgresql.svg"),             width: 100, height: 100 },
+                                { src: asset("icons/skills/elasticsearch.svg"),       width: 100, height: 100 },
+                                { src: asset("icons/skills/rabbitmq.svg"),                 width: 100, height: 100 },
+                                { src: asset("icons/skills/microsoftsqlserver.svg"), width: 100, height: 100 },
 
                                 // Tools
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",                          width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",                    width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",                    width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",                    width: 100, height: 100 },
-                                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",                  width: 100, height: 100 },
+                                { src: asset("icons/skills/git.svg"),                          width: 100, height: 100 },
+                                { src: asset("icons/skills/github.svg"),                    width: 100, height: 100 },
+                                { src: asset("icons/skills/docker.svg"),                    width: 100, height: 100 },
+                                { src: asset("icons/skills/vscode.svg"),                    width: 100, height: 100 },
+                                { src: asset("icons/skills/postman.svg"),                  width: 100, height: 100 },
                             ],
                         },
                     },

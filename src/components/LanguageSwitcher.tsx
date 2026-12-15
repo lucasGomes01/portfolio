@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { asset } from '../lib/asset';
 
 function setLang(i18n: ReturnType<typeof useTranslation>['i18n'], lang: string) {
   i18n.changeLanguage(lang);
@@ -25,7 +26,7 @@ export function LanguageSwitcher() {
         }`}
       >
         <div className="overflow-hidden rounded-full w-6 h-6 shadow-sm">
-          <img src="https://flagcdn.com/br.svg" alt="Português" className="w-full h-full object-cover" />
+          <img src={asset("flags/br.svg")} alt="Português" width={24} height={24} className="w-full h-full object-cover" />
         </div>
       </button>
 
@@ -41,7 +42,7 @@ export function LanguageSwitcher() {
         }`}
       >
         <div className="overflow-hidden rounded-full w-6 h-6 shadow-sm">
-          <img src="https://flagcdn.com/us.svg" alt="English" className="w-full h-full object-cover" />
+          <img src={asset("flags/us.svg")} alt="English" width={24} height={24} className="w-full h-full object-cover" />
         </div>
       </button>
     </div>

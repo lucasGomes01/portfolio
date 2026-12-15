@@ -67,6 +67,10 @@ export function About() {
               <img
                 src={mePhoto}
                 alt="Lucas Gomes"
+                width={500}
+                height={500}
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 w-[260px] md:w-[320px] lg:w-[440px] object-contain transition-transform duration-700 hover:scale-[1.02]"
                 style={{ 
                   mixBlendMode: "screen",

@@ -1,8 +1,11 @@
-import { FloatingIcons } from "../../components/FloatingIcons";
 import { useTranslation } from "react-i18next";
-import { useRef, useCallback } from "react";
+import { lazy, Suspense, useRef, useCallback, useEffect, useState } from "react";
+import { asset } from "../../lib/asset";
 
-const CDN = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+// The particles library is heavy: its code is only downloaded when needed (see below).
+const FloatingIcons = lazy(() =>
+  import("../../components/FloatingIcons").then((m) => ({ default: m.FloatingIcons }))
+);
 
 type Skill = { name: string; icon: string | null };
 
@@ -12,16 +15,16 @@ const skillGroups: { label: string; dot: string; aosDelay: number; skills: Skill
     dot: "#00E5CC",
     aosDelay: 100,
     skills: [
-      { name: "React",        icon: `${CDN}/react/react-original.svg` },
-      { name: "React Native", icon: `${CDN}/react/react-original.svg` },
-      { name: "Expo",         icon: `${CDN}/expo/expo-original.svg` },
-      { name: "JavaScript",   icon: `${CDN}/javascript/javascript-original.svg` },
-      { name: "TypeScript",   icon: `${CDN}/typescript/typescript-original.svg` },
-      { name: "Tailwind CSS", icon: `${CDN}/tailwindcss/tailwindcss-original.svg` },
-      { name: "HTML",         icon: `${CDN}/html5/html5-original.svg` },
-      { name: "CSS",          icon: `${CDN}/css3/css3-original.svg` },
-      { name: "jQuery",       icon: `${CDN}/jquery/jquery-original.svg` },
-      { name: "AJAX",         icon: `${CDN}/javascript/javascript-original.svg` },
+      { name: "React",        icon: asset("icons/skills/react.svg") },
+      { name: "React Native", icon: asset("icons/skills/react.svg") },
+      { name: "Expo",         icon: asset("icons/skills/expo.svg") },
+      { name: "JavaScript",   icon: asset("icons/skills/javascript.svg") },
+      { name: "TypeScript",   icon: asset("icons/skills/typescript.svg") },
+      { name: "Tailwind CSS", icon: asset("icons/skills/tailwindcss.svg") },
+      { name: "HTML",         icon: asset("icons/skills/html5.svg") },
+      { name: "CSS",          icon: asset("icons/skills/css3.svg") },
+      { name: "jQuery",       icon: asset("icons/skills/jquery.svg") },
+      { name: "AJAX",         icon: asset("icons/skills/javascript.svg") },
       { name: "Kendo UI",     icon: null },
     ],
   },
@@ -30,14 +33,14 @@ const skillGroups: { label: string; dot: string; aosDelay: number; skills: Skill
     dot: "#A78BFA",
     aosDelay: 200,
     skills: [
-      { name: "C#",            icon: `${CDN}/csharp/csharp-original.svg` },
-      { name: ".NET",          icon: `${CDN}/dotnetcore/dotnetcore-original.svg` },
-      { name: "ASP.NET",       icon: `${CDN}/dot-net/dot-net-original.svg` },
-      { name: "SQL Server",    icon: `${CDN}/microsoftsqlserver/microsoftsqlserver-plain.svg` },
-      { name: "PostgreSQL",    icon: `${CDN}/postgresql/postgresql-original.svg` },
-      { name: "Elasticsearch", icon: `${CDN}/elasticsearch/elasticsearch-original.svg` },
-      { name: "RabbitMQ",      icon: `${CDN}/rabbitmq/rabbitmq-original.svg` },
-      { name: "Docker",        icon: `${CDN}/docker/docker-original.svg` },
+      { name: "C#",            icon: asset("icons/skills/csharp.svg") },
+      { name: ".NET",          icon: asset("icons/skills/dotnetcore.svg") },
+      { name: "ASP.NET",       icon: asset("icons/skills/dot-net.svg") },
+      { name: "SQL Server",    icon: asset("icons/skills/microsoftsqlserver.svg") },
+      { name: "PostgreSQL",    icon: asset("icons/skills/postgresql.svg") },
+      { name: "Elasticsearch", icon: asset("icons/skills/elasticsearch.svg") },
+      { name: "RabbitMQ",      icon: asset("icons/skills/rabbitmq.svg") },
+      { name: "Docker",        icon: asset("icons/skills/docker.svg") },
       { name: "Microservices", icon: null },
       { name: "RAG",           icon: null },
     ],
@@ -47,12 +50,12 @@ const skillGroups: { label: string; dot: string; aosDelay: number; skills: Skill
     dot: "#60A5FA",
     aosDelay: 300,
     skills: [
-      { name: "Git",             icon: `${CDN}/git/git-original.svg` },
-      { name: "GitHub",          icon: `${CDN}/github/github-original.svg` },
-      { name: "Visual Studio",   icon: `${CDN}/visualstudio/visualstudio-plain.svg` },
-      { name: "VS Code",         icon: `${CDN}/vscode/vscode-original.svg` },
-      { name: "Postman",         icon: `${CDN}/postman/postman-original.svg` },
-      { name: "Chrome DevTools", icon: `${CDN}/chrome/chrome-original.svg` },
+      { name: "Git",             icon: asset("icons/skills/git.svg") },
+      { name: "GitHub",          icon: asset("icons/skills/github.svg") },
+      { name: "Visual Studio",   icon: asset("icons/skills/visualstudio.svg") },
+      { name: "VS Code",         icon: asset("icons/skills/vscode.svg") },
+      { name: "Postman",         icon: asset("icons/skills/postman.svg") },
+      { name: "Chrome DevTools", icon: asset("icons/skills/chrome.svg") },
     ],
   },
 ];
@@ -63,6 +66,37 @@ export function Skills() {
   const { t } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   const groupRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [showParticles, setShowParticles] = useState(false);
+
+  // Particles start only after the page has fully loaded AND the section is near the screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    let pageLoaded = document.readyState === "complete";
+    let nearScreen = false;
+    const maybeShow = () => {
+      if (pageLoaded && nearScreen) setShowParticles(true);
+    };
+    const onLoad = () => {
+      pageLoaded = true;
+      maybeShow();
+    };
+    if (!pageLoaded) window.addEventListener("load", onLoad, { once: true });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearScreen = true;
+        observer.disconnect();
+        maybeShow();
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", onLoad);
+    };
+  }, []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
     const section = sectionRef.current;
@@ -94,7 +128,11 @@ export function Skills() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <FloatingIcons />
+      {showParticles && (
+        <Suspense fallback={null}>
+          <FloatingIcons />
+        </Suspense>
+      )}
 
       {/* Subtle central glow */}
       <div
@@ -182,6 +220,10 @@ export function Skills() {
                         <img
                           src={skill.icon}
                           alt={skill.name}
+                          width={20}
+                          height={20}
+                          loading="lazy"
+                          decoding="async"
                           className="w-5 h-5 object-contain group-hover:scale-110 transition-transform duration-300 flex-shrink-0"
                         />
                       ) : (
